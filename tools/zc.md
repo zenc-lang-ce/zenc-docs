@@ -45,6 +45,25 @@ zc build main.zc parser.zc vendor/sqlite3.c -o app
 | `--prune-unused` | Leaves out of the C the functions that nothing calls, and prints how many; with `-v`, which ones. It works when `zc` builds an executable from the C it writes alone: not with C files or objects of your own, `-shared`, `-S`, `-E`, `--misra` or `--cuda`. |
 | `--json` | Prints diagnostics as JSON, one object per line: `{"file":"app.zc","line":3,"col":18,"level":"error","message":"..."}`. |
 
+## Incremental builds and build systems
+
+| Option | What it does |
+| :--- | :--- |
+| `--incremental` | With `zc build` and `zc run`: writes the C split by module in `<output>.zc-cache/` (a header of types, a header of prototypes per module and one C file per module), compiles the files in parallel and, on the next build, compiles again only those whose text changed. A change inside a function body compiles one file; a change to something other modules see (a signature, a generic) checks and compiles again only the modules that import that one, directly or not; a change to a type compiles every file. |
+| `--depfile <file>` | Writes the files the compilation read as a Make rule for the output, as `cc -MD -MF` does: the sources and what they import, embedded files, C headers, `zenc.json`, plugins and, for a build, the C files of `@link` and of the command line. With `zc transpile`, the rule is for the C file. |
+| `--split-c <dir>` | With `zc transpile`: writes the C split by module in `dir`, as `--incremental` does, instead of one file. Only with the C backend, and not with `--misra`. |
+
+`--incremental` does not work with `--cpp`, `--cuda`, `--objc`, `--misra` or `--split-c`, nor when the C of a `raw` block or of a header included with `include "..."` defines a function or a variable that is not `static`, since every file sees that C. `zc` then says why and builds the program as usual. `--prune-unused` has no effect with `--incremental`.
+
+A build system that runs `zc` reads the file of `--depfile` to know when to run it again: Make with `include`, Ninja with `depfile`, CMake with `DEPFILE`. In a Makefile:
+
+```make
+app: main.zc
+	zc build main.zc -o app --depfile app.d
+
+-include app.d
+```
+
 ## The C compiler
 
 `zc` uses `gcc` unless told otherwise. Every option it does not know goes to the C compiler, so `-Wall`, `-march=native` or `-fsanitize=address` reach it as they are.
