@@ -4,7 +4,7 @@
 
 ```text
 $ zc-repl
-Zen C REPL (v0.5.1)
+Zen C REPL (v0.5.2)
 Type 'exit' or 'quit' to leave.
 Type :help for commands.
 zenc >>> let x = 5;
