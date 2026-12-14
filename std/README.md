@@ -20,10 +20,11 @@ The Zen C Standard Library provides a comprehensive collection of modules and ty
 | **[JSON](./json.md)** | DOM-style JSON parsing and serialization. |
 | **[Map](./map.md)** | Generic hash map implementation. |
 | **[Math](./math.md)** | Mathematical constants and functions. |
-| **[Mem](./mem.md)** | Memory management, allocators, and traits. |
+| **[Mem](./mem.md)** | Memory management, allocators, and `Box`. |
 | **[Net](./net.md)** | TCP, UDP, HTTP, DNS, and URL parsing. |
 | **[Option](./option.md)** | Optional values wrapper (`Some`/`None`). |
 | **[Path](./path.md)** | Cross-platform file path manipulation. |
+| **[Prelude](./prelude.md)** | `Drop`, `Copy` and `Clone`, read by every program without an import. |
 | **[Process](./process.md)** | Process execution and management. |
 | **[Result](./result.md)** | Error handling pattern (`Ok`/`Err`). |
 | **[Regex](./regex.md)** | Regular expressions support. |

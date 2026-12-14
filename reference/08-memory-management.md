@@ -61,7 +61,7 @@ fn main() {
 ```
 
 #### RAII / Drop Trait
-Implement `Drop` to run cleanup logic automatically.
+Implement `Drop` to run cleanup logic automatically. `Drop`, `Copy` and `Clone` come from the [prelude](https://zenc-lang-ce.github.io/docs/std/prelude/), which every program reads: they need no import.
 ```zc
 impl Drop for MyStruct {
     fn drop(self) {
