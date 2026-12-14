@@ -5,8 +5,8 @@
 ## Overview
 
 - **Non-owning**: Slices do not copy or own the underlying data; they merely point to it.
-- **Iteration Support**: Implements the `iterator()` method, allowing slices to be used directly in `for-in` loops.
-- **Automatic Conversion**: A fixed-size array or an array literal is viewed as a slice wherever one is expected: `let s: [int] = [1, 2, 3];`, `sum(arr)`, `sum([1, 2])`, a struct field. Iterating over a fixed-size array uses a slice too.
+- **Iteration**: `for x in s` visits the elements by index, with no import; `for x in &s` gives the address of each. `iterator()` is for code that walks a slice by hand.
+- **Automatic Conversion**: A fixed-size array or an array literal is viewed as a slice wherever one is expected: `let s: [int] = [1, 2, 3];`, `sum(arr)`, `sum([1, 2])`, a struct field. Iterating over a fixed-size array works the same way.
 - **Safe Access**: `s[i]` gives the element, with a bounds check; `get()` and `at()` return `Option<T>`.
 - **Not a Return Value for Stack Data**: A function that returns a slice cannot return an array literal or a local array: their elements live on the function's stack, which is gone after the return. Return a fixed-size array or a `Vec<T>` instead.
 
@@ -27,7 +27,7 @@ fn main() {
         println(f"{val}");
     }
     
-    // Directly iterating over the array (auto-imports std/slice.zc)
+    // Directly iterating over the array (no import needed)
     for val in arr {
         println(f"{val}");
     }
@@ -58,7 +58,7 @@ struct Slice<T> {
 
 | Method | Signature | Description |
 | :--- | :--- | :--- |
-| **iterator** | `iterator(self) -> SliceIter<T>` | Returns an iterator for use in `for-in` loops. |
+| **iterator** | `iterator(self) -> SliceIter<T>` | Returns an iterator over the elements; a `for-in` loop does not use it. |
 
 ### Access & Query
 
