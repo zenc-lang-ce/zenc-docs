@@ -31,7 +31,28 @@ zc run my_file.zc
 ```
 
 #### Assertions
-Use the built-in `assert(condition, message)` function to verify expectations. If the condition is false, the test will fail and print the provided message.
+Use the built-in `assert(condition, message)` function to verify expectations. If the condition is false, the test will fail and print the provided message. `assert` is part of the language and needs no import.
+
+#### Expectations
+`expect_eq`, `expect_ne` and `expect_approx_eq` are functions of `std/test.zc`, like any other module: import it to use them, as in Zig and Odin. A `test` block does not import it by itself.
+
+```zc
+import "std/test.zc"
+
+test "arithmetic" {
+    expect_eq(2 + 2, 4, "two and two");
+    expect_ne(2 * 3, 5, "not five");
+    expect_approx_eq(0.1 + 0.2, 0.3, 0.000001, "close enough");
+}
+```
+
+| Function | Signature | Checks |
+| :--- | :--- | :--- |
+| **expect_eq** | `expect_eq(actual: int, expected: int, msg: string)` | `actual == expected` |
+| **expect_ne** | `expect_ne(actual: int, expected: int, msg: string)` | `actual != expected` |
+| **expect_approx_eq** | `expect_approx_eq(actual: f64, expected: f64, epsilon: f64, msg: string)` | `actual` is within `epsilon` of `expected` |
+
+Without the import, `zc check` reports "Undefined function 'expect_eq'". A program may define its own `expect_eq` instead.
 
 ---
 
