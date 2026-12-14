@@ -76,11 +76,15 @@ for item in vec { ... }
 for i, val in arr { ... }       // i = 0, 1, 2, ...
 for i, val in 0..10 step 2 { ... } // i = 0, 1, 2, ...; val = 0, 2, 4, ...
 
-// Iterate over fixed-size arrays directly
+// Iterate over fixed-size arrays and slices directly
 let arr: int[5] = [1, 2, 3, 4, 5];
 for val in arr {
-    // val is int
+    // val is int, a copy of the element
     println(f"{val}");
+}
+for p in &arr {
+    // p is int*, the address of the element
+    *p = *p * 2;
 }
 
 // While
@@ -94,3 +98,5 @@ outer: loop {
 // Repeat N times
 for _ in 0..5 { ... }
 ```
+
+A `for` over an array or a slice copies each element out of it, as `let val = arr[i];` does. An element that cannot be copied, because its type implements `Drop` (a `String`, a struct with `impl Drop`), is the error "Cannot move out of an index expression": iterate by address with `for val in &arr` instead.
