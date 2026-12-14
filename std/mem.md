@@ -1,11 +1,10 @@
 # std/mem
 
-The `std/mem` module provides core memory management utilities, including manual allocation functions, standard lifecycle traits, and smart pointer implementations.
+The `std/mem` module provides core memory management utilities, including manual allocation functions and smart pointer implementations. The lifecycle traits `Drop`, `Clone` and `Copy` are not in it: they come from the [prelude](./prelude.md), which every program reads, so they need no import.
 
 ## Overview
 
 - **Manual Allocation**: Wrappers around `malloc`, `calloc`, and `free` with type-safe signatures.
-- **Traits**: Defines the primary lifecycle traits: `Drop` (destructors), `Clone` (deep copies), and `Copy` (implicit copies).
 - **Smart Pointers**: Includes `Box<T>` for heap-allocated data with automatic cleanup (RAII).
 - **Buffer Utilities**: High-level functions for swapping, zeroing, and copying memory.
 
@@ -47,17 +46,9 @@ fn main() {
 | **mem_copy\<T>**| `mem_copy<T>(dst: T*, src: T*, count: usize)`| Copies `count` instances of `T` from `src` to `dst`. |
 | **swap\<T>** | `swap<T>(a: T*, b: T*)` | Swaps the values between two memory locations. |
 
-## Traits
-
-| Trait | Method | Signature | Description |
-| :--- | :--- | :--- | :--- |
-| **Drop** | **drop** | `drop(self)` | Destructor called when object goes out of scope. |
-| **Clone** | **clone** | `clone(self) -> Self` | Creates a deep copy of the object. |
-| **Copy** | *(Marker)* | N/A | Indicates the type should use implicit copies instead of moves. |
-
 ## Struct Definition: `Box<T>`
 
-A simple RAII smart pointer for managing heap memory.
+A simple RAII smart pointer for managing heap memory. Implementing `Drop` for a type no longer imports this module: a program that uses `Box` imports `std/mem.zc`, or it gets "Unknown generic Box".
 
 ```zc
 struct Box<T> {
