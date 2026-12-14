@@ -23,7 +23,7 @@ fn main() {
     let product = a * b;
     println(f"a[1] * b[1]: {product[1]}");
 
-    let scaled = a * 2.0;
+    let scaled = a * f32x4{v: 2.0};
     println(f"a[2] * 2: {scaled[2]}");
 }
 ```
@@ -57,10 +57,10 @@ int main(void) {
 ## Key Differences
 
 - `f32x4`, `f32x8`, `i32x4` etc. for different vector types
-- Natural operator syntax: `a + b`, `a * 2.0`
+- Natural operator syntax: `a + b`, `a * b`, lane by lane between two vectors of the same type
 - Element access via `[i]` -- no store/load gymnastics
 - `@vector(N)` attribute for custom vector types on structs
-- Broadcast initialization: `f32x4(1.0)` sets all lanes
+- Broadcast initialization: `f32x4{v: 1.0}` sets all lanes
 - C: `_mm_add_ps`, `_mm_mul_ps` etc. with verbose function names
 - C: manual `_mm_storeu_ps` to extract elements
 - C: architecture-specific (#ifdef __SSE__, __AVX__, __ARM_NEON)
